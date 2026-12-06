@@ -182,6 +182,9 @@ function advancePromotion(direction) {
   image.alt = banner.alt;
   document.querySelector('#promo-position').textContent = (state.activeBanner+1)+' de '+total;
 }
+function kMarquee(phrases) {
+  return phrases.concat(phrases).map(p=>'<span>'+p+'</span>').join('');
+}
 function storefront() {
   const u = data.unit;
   const delivery = state.mode==='delivery' && !tableToken;
@@ -202,8 +205,10 @@ function storefront() {
       (u.salon?'<a href="'+unitPath(u,'cardapio')+'" '+(!delivery?'aria-current="page"':'')+'>Cardápio</a>':'')+
       (u.delivery?'<a href="'+unitPath(u,'delivery')+'" '+(delivery?'aria-current="page"':'')+'>Delivery</a>':'')+
       (delivery && u.ifood?'<a href="'+attr(u.ifood)+'" target="_blank" rel="noopener">iFood</a>':'')+'</nav>':'')+
-    '</div>'+(kawache?'<figure class="store-photo"><img src="/assets/kawache-hero.png" alt="Hambúrguer com abacaxi e queijo grelhados" width="400" height="400" fetchpriority="high"></figure>':
+    '</div>'+(kawache?'<figure class="store-photo"><img src="/assets/kawache-hero.png" alt="Hambúrguer com abacaxi e queijo grelhados" width="400" height="400" fetchpriority="high"><span class="k-stamp" aria-hidden="true"><svg class="k-stamp-ring" viewBox="0 0 140 140"><defs><path id="k-ring" d="M70,70 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#k-ring">Kawache · Hamburgueria artesanal · Olinda ·</textPath></text></svg><span class="k-stamp-disc">100%<small>na chapa</small></span></span></figure>':
       porto?'<figure class="porto-art"><figcaption>Imagem ilustrativa</figcaption></figure>':'<figure class="store-photo"><img src="/assets/burger-editorial.jpg" alt="" fetchpriority="high"><figcaption>Imagem ilustrativa</figcaption></figure>')+'</div></section>'+
+    (kawache?'<div class="k-mq a" aria-hidden="true"><div class="k-mq-row">'+kMarquee(['Smash na chapa','Blend de fraldinha','Maionese da casa','Pão brioche selado','Olinda'])+'</div></div>'+
+      '<div class="k-mq b" aria-hidden="true"><div class="k-mq-row">'+kMarquee(['Kawache','Hamburgueria artesanal','Kawache','Hamburgueria artesanal'])+'</div></div>':'')+
     '<section class="section track-area" id="order-tracker" aria-labelledby="tracking-title" hidden></section>'+
     promotionCarousel()+
     '<section class="section catalog" id="cardapio"></section>'+
@@ -595,7 +600,7 @@ async function login() {
   const unit = units.find(u=>u.slug===slug);
   main.innerHTML = staffHero('Acesso da equipe',unit?.name || 'Painéis das unidades')+'<section class="section admin-content'+(porto?' porto-login':'')+'">'+
     (!slug?'<div class="stack">'+unitCards(units,true)+'<h3>Acesso da rede</h3>':'')+
-    '<form class="panel compact" data-form="login">'+field('Senha','password','','required type="password" autocomplete="current-password"')+
+    '<form class="panel compact" data-form="login">'+(kawache?'<img class="admin-login-logo" src="/assets/kawache-logo.png" alt="Kawache Hamburgueria">':'')+field('Senha','password','','required type="password" autocomplete="current-password"')+
     '<div class="row"><button class="button">Entrar</button>'+(demoAccess?button('Entrar na demonstração','demo','','outline'):'')+'</div><p class="error" role="alert"></p></form>'+
     (!slug?'</div>':'')+'</section>';
 }
@@ -822,4 +827,3 @@ async function start() {
   }
 }
 start().catch(error=>{ main.innerHTML='<section class="section compact"><p class="error">'+escape(error.message)+'</p><a class="button outline" href="/">Voltar ao início</a></section>'; });
-
