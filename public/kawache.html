@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171311">
+  <meta name="description" content="Cardápio e delivery da Kawache Hamburgueria Artesanal, em Olinda.">
+  <title>Kawache Hamburgueria Artesanal</title>
+  <link rel="icon" href="/assets/kawache-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/kawache.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="kawache">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Kawache Hamburgueria, início"><img src="/assets/kawache-logo.png" alt=""><span>Kawache</span></a>
+    <nav aria-label="Principal"><a href="/#cardapio">Cardápio</a><a href="/delivery">Delivery</a><a href="/admin">Área da equipe</a></nav>
+    <a class="button top-visit" href="#cardapio">Ver cardápio</a>
+    <button class="top-action" id="top-order" hidden>Meu pedido <span id="top-count">0</span></button>
+  </header>
+  <main id="conteudo"></main>
+  <footer>
+    <a class="brand" href="/"><img src="/assets/kawache-logo.png" alt=""><span>Kawache · Olinda</span></a>
+    <div class="row">
+      <a href="https://www.instagram.com/kawachehamburgueriaa/">Instagram</a>
+      <a href="https://wa.me/5581984498927">WhatsApp</a>
+      <a href="https://instadelivery.com.br/kawachehamb%C3%BArgueria">InstaDelivery</a>
+    </div>
+  </footer>
+  <dialog id="modal"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

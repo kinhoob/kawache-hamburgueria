@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "qrcode": "^1.5.4"
+  },
+  "name": "kawache-hamburgueria",
+  "scripts": {
+    "start": "node server.mjs --kawache",
+    "start:kawache": "node server.mjs --kawache"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}

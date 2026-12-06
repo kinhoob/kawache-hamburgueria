@@ -1,0 +1,101 @@
+body.kawache {
+  --ink:#171311;
+  --black:#11100f;
+  --cream:#fff1da;
+  --orange:#ff775d;
+  --muted:#dcc4b0;
+  --line:#eed7c229;
+  --body:Archivo,system-ui,sans-serif;
+  --display:"Bowlby One",Impact,system-ui,sans-serif;
+  background:var(--ink);
+  color:var(--cream);
+}
+.kawache .top {background:#151211f5;border-bottom:1px solid var(--line);box-shadow:none}
+.kawache .brand {font-size:1.1rem;letter-spacing:.02em;text-transform:uppercase}
+.kawache .brand img {width:54px;height:54px;object-fit:contain;border-radius:6px;margin:0}
+.kawache .button,.kawache .top-action {font-family:var(--body);font-weight:800;border-radius:3px}
+.kawache .button:not(.outline),.kawache .top-action {background:var(--orange);color:#171311}
+.kawache .button.outline {border-color:#ddbeab7a;color:var(--cream)}
+.kawache .storefront,.kawache .store-hero {background:#171311;color:var(--cream)}
+.kawache .store-hero {position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.kawache .store-hero-inner {align-items:center;min-height:580px;padding:2rem clamp(1rem,5vw,5rem) 3rem;gap:clamp(2rem,6vw,6rem)}
+.kawache .store-intro {padding:1.5rem 0}
+.kawache .store-intro .eyebrow {color:var(--orange);font-weight:800;letter-spacing:.11em}
+.kawache .store-intro h1 {font:400 clamp(3.1rem,6.4vw,6.6rem)/.99 var(--display);letter-spacing:-.03em;text-transform:uppercase;margin:.65rem 0 1.2rem}
+.kawache .store-intro h1 em {display:block;font:inherit;font-size:.48em;color:var(--orange);margin-top:.25em;letter-spacing:.015em}
+.kawache-lead {font-size:1.13rem;max-width:32ch;color:var(--muted)}
+.kawache .store-facts {color:var(--muted);margin-block:1.25rem}
+.kawache .store-facts span {color:inherit;background:transparent;border-color:var(--line)}
+.kawache-hero-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem}
+.kawache-hero-actions .button {padding:.85rem 1.15rem}
+.kawache-hero-actions .button:first-child {box-shadow:4px 4px 0 #ffe6cc}
+.kawache figure.store-photo {height:425px;min-height:0;transform:rotate(2deg);border:3px solid var(--cream);background:#1b1210;box-shadow:10px 10px 0 #bd432d;margin:0 13px 0 0}
+.kawache figure.store-photo img {height:100%;width:100%;object-fit:cover;object-position:center 53%}
+.kawache figure.store-photo::after {content:none}
+.kawache .catalog {padding-block:3rem}
+.kawache-search {max-width:29rem;margin-bottom:1rem}
+.kawache .catalog h2,.kawache .catalog h3,.kawache .admin-page h1 {font-family:var(--display);font-weight:400;letter-spacing:0}
+.kawache .catalog h2 {font-size:clamp(1.85rem,4.2vw,3.25rem);text-transform:uppercase}
+.kawache .menu-group>h3 {font-size:clamp(1.15rem,2.8vw,1.6rem);margin:2.4rem 0 1rem;color:var(--cream)}
+.kawache .category-filter {gap:.45rem;padding:.65rem 0}
+.kawache .category-filter button[aria-pressed=true] {background:var(--orange);border-color:var(--orange);color:#171311}
+.kawache .menu-product {border-radius:7px;border:1px solid var(--line);background:#211a17;color:var(--cream);display:grid;grid-template-columns:91px minmax(0,1fr);align-items:start;overflow:hidden}
+.kawache .kawache-photo-button {display:block;width:75px;height:75px;padding:0;border:0;border-radius:5px;margin:.8rem 0 0 .8rem;background:#382724;overflow:hidden;cursor:zoom-in}
+.kawache .kawache-photo-button:focus-visible {outline:2px solid var(--cream);outline-offset:2px}
+.kawache .menu-product .product-img {display:block;width:100%;height:100%;object-fit:cover}
+.kawache .kawache-photo-button img[hidden],.kawache .kawache-photo-view img[hidden] {display:none}
+.kawache .menu-product .card-body {padding:.8rem;min-width:0}
+.kawache .menu-product .card-body:only-child {grid-column:1/-1}
+.kawache .menu-product[hidden] {display:none}
+.kawache .menu-product h3 {font:800 1rem/1.25 var(--body);color:var(--cream);margin:0 0 .4rem}
+.kawache .menu-product p {font-size:.88rem;line-height:1.45;color:var(--muted);margin:0 0 .6rem}
+.kawache .menu-product .price {color:var(--orange);font-weight:800}
+.kawache .product-add {padding:.4rem .55rem}
+.kawache .product-grid {gap:.9rem}
+.kawache dialog:has(.kawache-photo-view) {border-color:var(--line);padding:1rem}
+.kawache-photo-view {margin:.9rem 0;background:#151211;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.kawache-photo-view img {display:block;width:auto;height:auto;max-width:100%;max-height:58dvh;margin:auto;object-fit:contain}
+.kawache-photo-view figcaption {padding:1.2rem;text-align:center}
+.kawache-photo-description {color:var(--muted);margin:0 0 .75rem}
+.kawache-photo-details {padding-top:.65rem;border-top:1px solid var(--line)}
+.kawache .admin-hero {background:#201713}
+.kawache.admin-page .top-visit {display:none}
+.kawache.admin-page {--display:"Archivo",system-ui,sans-serif}
+.kawache.admin-page .panel {background:#211b18;border-color:var(--line);min-width:0}
+.kawache .admin-stages button[aria-pressed=true],.kawache .admin-nav button[aria-pressed=true] {border-color:var(--orange);color:var(--orange)}
+.kawache .stage-dot.cancelled {background:#ff775d}
+.kawache .stage-dot.dispatch {background:#a6bdfa}
+.kawache .pill.dispatch {background:#283251;color:#dae3ff}
+.kawache .steps {grid-template-columns:repeat(auto-fit,minmax(114px,1fr))}
+.kawache .pill.cancelled {background:#572820;color:#ffd4c6}
+.kawache-order-actions {margin-top:.8rem}
+.kawache-pos-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:1.5rem;align-items:start}
+.kawache-pos-checkout {display:grid;gap:.75rem}
+.kawache-pos-items {max-height:30rem;overflow:auto;padding-right:.4rem}
+.kawache-pos-items .pos-item {gap:1rem}
+.kawache-pos-items .pos-item[hidden] {display:none}
+.kawache-pos-items small {display:block;color:var(--muted)}
+.kawache-pos-items input {width:5rem}
+.kawache-dates {display:flex;align-items:end;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+.kawache-dates .error:empty {display:none}
+.kawache.admin-page #staff-content>section.panel,.kawache.admin-page #staff-content>.split {margin-bottom:1rem}
+@media(max-width:850px) {
+  .kawache .store-hero-inner {min-height:0;gap:1.3rem}
+  .kawache figure.store-photo {height:340px}
+  .kawache .store-intro h1 {font-size:clamp(2.7rem,6.9vw,4.5rem)}
+}
+@media(max-width:650px) {
+  .kawache .store-hero-inner,.kawache-pos-layout {grid-template-columns:1fr}
+  .kawache .store-hero-inner {padding-bottom:2rem}
+  .kawache figure.store-photo {height:auto;aspect-ratio:1;margin:0 10px 0 6px}
+  .kawache .store-intro {padding:0}
+  .kawache .catalog {padding-block:2rem}
+  .kawache .product-grid {grid-template-columns:1fr}
+  .kawache .top-visit {display:none}
+}
+@media print {
+  .kawache dialog[open] {max-width:100%;width:100%;max-height:none;overflow:visible;box-shadow:none}
+  .kawache-ticket,.kawache-ticket strong {color:#000}
+  .kawache-ticket {max-width:76mm;margin:auto;font:12px/1.4 monospace}
+  .kawache-ticket .line {border-bottom:1px dashed #444;padding:.25rem 0}
+}
