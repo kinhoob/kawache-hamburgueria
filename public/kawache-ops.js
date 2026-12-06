@@ -76,21 +76,25 @@ export function createOperations({escape,brl,button,opt,field,dateLabel,channels
     },
     orderActions(order, data) {
       const receipt = data.receipts.find(r=>r.order_id===order.id);
-      const ticket = button('Imprimir comanda','order-print','data-id="'+order.id+'"','outline mini');
+      const ticket = button('Imprimir ticket','order-print','data-id="'+order.id+'"','outline mini');
       return '<div class="row kawache-order-actions">'+ticket+
         (receipt?'<span class="pill">Pago · '+paymentNames[receipt.method]+'</span>':
           order.status==='cancelled'?'':button('Registrar pagamento','order-payment','data-id="'+order.id+'"','outline mini'))+
         (!receipt && !terminal(order)?button('Cancelar','order-cancel','data-id="'+order.id+'"','outline mini'):'')+'</div>';
     },
     ticket(order) {
-      return '<div class="kawache-ticket"><p>'+escape(channels[order.channel])+
-        (order.table_label?' · Mesa '+escape(order.table_label):'')+' · '+dateLabel(order.created)+'</p>'+
-        '<p>'+escape(order.customer)+(order.phone?' · '+escape(order.phone):'')+'</p>'+
-        (order.address?'<p>'+escape(order.address)+'</p>':'')+(order.notes?'<p>Obs. '+escape(order.notes)+'</p>':'')+
-        (order.payment_preference?'<p>Pagamento na entrega · '+escape(paymentNames[order.payment_preference])+'</p>':'')+
-        order.items.map(i=>line(i.quantity+' × '+i.name,brl(i.quantity*i.price))).join('')+
-        (order.fee?line('Entrega',brl(order.fee)):'')+line('Total',brl(order.total))+
-        button('Imprimir','print','','mini')+'</div>';
+      const place = order.table_label ? 'Mesa '+escape(order.table_label) : escape(channels[order.channel]);
+      const rows = order.items.map(i=>'<div class="kt-item"><b>'+Number(i.quantity)+'×</b><span>'+escape(i.name)+'</span><em>'+brl(i.quantity*i.price)+'</em></div>').join('');
+      return '<div class="kawache-ticket"><header class="kt-head"><b class="kt-brand">KAWACHE</b><small>Hamburgueria artesanal</small></header>'+
+        '<p class="kt-no">Pedido #'+order.id+'</p><p class="kt-where">'+place+'</p><p class="kt-meta">'+dateLabel(order.created)+'</p>'+
+        '<div class="kt-who"><p>'+escape(order.customer)+(order.phone?' · '+escape(order.phone):'')+'</p>'+(order.address?'<p>'+escape(order.address)+'</p>':'')+'</div>'+
+        '<div class="kt-items">'+rows+'</div>'+
+        (order.notes?'<p class="kt-notes"><b>OBS:</b> '+escape(order.notes)+'</p>':'')+
+        '<div class="kt-totals">'+(order.fee?'<div><span>Entrega</span><span>'+brl(order.fee)+'</span></div>':'')+
+        '<div class="kt-total"><span>Total</span><span>'+brl(order.total)+'</span></div></div>'+
+        (order.payment_preference?'<p class="kt-meta">Pagamento na entrega · '+escape(paymentNames[order.payment_preference])+'</p>':'')+
+        '<p class="kt-foot">Obrigado pela preferência</p>'+
+        button('Imprimir ticket','print','','kt-print')+'</div>';
     },
     finance(data) {
       const {delivered,open,cancelled,receipts,expenses}=totals(data);
