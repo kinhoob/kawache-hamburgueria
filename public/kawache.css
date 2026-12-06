@@ -240,3 +240,54 @@ body.kawache::after {content:"";position:fixed;inset:0;pointer-events:none;z-ind
   .kawache-ticket {width:100%;max-width:none;margin:0;padding:0;background:#fff;color:#000;border-radius:0}
   .kawache-ticket * {color:#000!important}
 }
+
+/* Acompanhamento de pedidos */
+.kawache .tracking-card {
+  gap:1rem;
+  padding:clamp(1rem,3vw,1.75rem);
+  border:1px solid var(--line);
+  border-top:3px solid var(--red);
+  background:var(--panel);
+  color:var(--cream);
+  box-shadow:0 4px 0 #070605;
+}
+.kawache .track-header h2 {
+  color:var(--cream);
+  font-size:clamp(1.65rem,4vw,2.5rem);
+  line-height:1.1;
+}
+.kawache .track-header .eyebrow {color:#ff927f}
+.kawache .tracking-card .subtle {color:#d3c1b2}
+.kawache .tracking-card .tracking-state {
+  justify-self:start;
+  padding:.35rem .7rem;
+  border:1px solid #b94f40;
+  border-radius:5px;
+  background:#39211c;
+  color:#ffe6dd;
+}
+.kawache .tracking-card .steps {
+  grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  gap:.55rem;
+  margin:0;
+}
+.kawache .tracking-card .steps li {
+  padding:.65rem .75rem;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#221a17;
+  color:#cbb9a9;
+  font-weight:600;
+}
+.kawache .tracking-card .steps .done {color:var(--cream)}
+.kawache .tracking-card .steps [aria-current="step"] {
+  border-color:#ff846e;
+  background:#39211c;
+  color:#fff1e9;
+  box-shadow:inset 3px 0 #ff846e;
+}
+.kawache .tracking-card .steps small {margin-top:.2rem;color:#e2ccbd;font-weight:400}
+.kawache .tracking-card details {padding:.75rem 0 0;border-top:1px solid var(--line)}
+.kawache .tracking-card summary {color:var(--cream);padding:.25rem 0}
+.kawache .tracking-card .line {border-color:var(--line)}
+.kawache .tracking-card select {color-scheme:dark;background:#221a17;color:var(--cream);border-color:#8c6d60}
