@@ -215,10 +215,28 @@ body.kawache::after {content:"";position:fixed;inset:0;pointer-events:none;z-ind
   .kawache .top-visit {display:none}
   .k-mq.a {margin-top:-8px}
 }
+.kawache-ticket {background:#fffdf7;color:#111;font:13px/1.4 "Courier New",monospace;padding:14px 12px;border-radius:6px;max-width:80mm;margin:0 auto}
+.kawache-ticket p {margin:.15rem 0}
+.kt-head {text-align:center;border-bottom:2px dashed #111;padding-bottom:8px;margin-bottom:8px}
+.kt-brand {display:block;font:400 28px/1 Rye,serif;letter-spacing:.04em}
+.kt-head small {font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.kt-no {font-size:18px;font-weight:700;text-align:center}
+.kt-where {font-size:22px;font-weight:800;text-align:center;text-transform:uppercase;border:2px solid #111;padding:4px;margin:6px 0!important}
+.kt-meta {text-align:center;font-size:12px}
+.kt-who {border-top:1px dashed #111;margin-top:8px;padding-top:6px}
+.kt-items {border-top:2px dashed #111;border-bottom:2px dashed #111;margin:8px 0;padding:6px 0}
+.kt-item {display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:3px 0;font-size:15px;font-weight:700}
+.kt-item em {font-style:normal;font-weight:400;font-size:12px}
+.kt-notes {border:2px solid #111;padding:6px;font-size:14px;font-weight:700;margin:8px 0!important}
+.kt-totals div {display:flex;justify-content:space-between}
+.kt-total {font-size:18px;font-weight:800;border-top:1px solid #111;margin-top:4px;padding-top:4px}
+.kt-foot {text-align:center;font-size:11px;margin-top:10px!important;text-transform:uppercase}
+.kt-print {display:block;width:100%;margin-top:14px}
+@page {size:80mm 200mm;margin:3mm}
 @media print {
   body.kawache::after,.k-progress,.k-loader {display:none}
-  .kawache dialog[open] {max-width:100%;width:100%;max-height:none;overflow:visible;box-shadow:none}
-  .kawache-ticket,.kawache-ticket strong {color:#000}
-  .kawache-ticket {max-width:76mm;margin:auto;font:12px/1.4 monospace}
-  .kawache-ticket .line {border-bottom:1px dashed #444;padding:.25rem 0}
+  .kawache dialog[open] {max-width:100%;width:100%;max-height:none;overflow:visible;box-shadow:none;background:#fff;padding:0;border:0}
+  .kawache dialog[open] .row.bar,.kawache dialog[open] .kt-print {display:none!important}
+  .kawache-ticket {width:100%;max-width:none;margin:0;padding:0;background:#fff;color:#000;border-radius:0}
+  .kawache-ticket * {color:#000!important}
 }
