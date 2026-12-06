@@ -9,12 +9,21 @@
   <link rel="icon" href="/assets/kawache-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bowlby+One&family=Rye&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/kawache.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body class="kawache">
+  <div class="k-progress" id="k-progress" aria-hidden="true"></div>
+  <div class="k-loader" id="k-loader" aria-hidden="true">
+    <div class="k-loader-box">
+      <img class="k-loader-logo" src="/assets/kawache-logo.png" alt="">
+      <div class="k-loader-name"><i>K</i><i>a</i><i>w</i><i>a</i><i>c</i><i>h</i><i>e</i></div>
+      <div class="k-loader-bar"><b></b></div>
+      <small>Hamburgueria artesanal · Olinda</small>
+    </div>
+  </div>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="top">
     <a class="brand" href="/" aria-label="Kawache Hamburgueria, início"><img src="/assets/kawache-logo.png" alt=""><span>Kawache</span></a>
@@ -33,5 +42,30 @@
   </footer>
   <dialog id="modal"></dialog>
   <div id="notice" role="status"></div>
+  <script>
+    (function () {
+      var loader = document.getElementById('k-loader');
+      var progress = document.getElementById('k-progress');
+      if (progress) {
+        var tick = function () {
+          var max = document.documentElement.scrollHeight - innerHeight;
+          progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+        };
+        addEventListener('scroll', tick, { passive: true });
+        addEventListener('resize', tick);
+        tick();
+      }
+      if (loader) {
+        var t0 = Date.now();
+        var hide = function () {
+          if (!loader.parentNode) return;
+          loader.classList.add('done');
+          setTimeout(function () { loader.remove(); }, 650);
+        };
+        addEventListener('load', function () { setTimeout(hide, Math.max(0, 1150 - (Date.now() - t0))); });
+        setTimeout(hide, 4500);
+      }
+    })();
+  </script>
 </body>
 </html>
