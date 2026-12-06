@@ -1,0 +1,31 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/unidades/kawache/cardapio",
+      "permanent": false
+    },
+    {
+      "source": "/delivery",
+      "destination": "/unidades/kawache/delivery",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "/unidades/kawache/admin",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/backend?__kawacheRoute=:path*"
+    },
+    {
+      "source": "/unidades/kawache/:page(cardapio|delivery|admin)",
+      "destination": "/kawache.html"
+    }
+  ]
+}

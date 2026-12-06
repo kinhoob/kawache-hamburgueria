@@ -16,8 +16,8 @@ const kawache = process.argv.includes('--kawache') || process.env.KAWACHE_MODE =
 const kawacheSlug = 'kawache';
 const config = key => process.env['KAWACHE_'+key];
 const hosted = process.env.VERCEL === '1';
-const databaseUrl = kawache ? config('DATABASE_URL') : porto ? process.env.PORTO_DATABASE_URL : process.env.TURSO_DATABASE_URL;
-const authToken = kawache ? config('AUTH_TOKEN') : porto ? process.env.PORTO_AUTH_TOKEN : process.env.TURSO_AUTH_TOKEN;
+const databaseUrl = kawache ? (config('DATABASE_URL') || process.env.TURSO_DATABASE_URL) : porto ? process.env.PORTO_DATABASE_URL : process.env.TURSO_DATABASE_URL;
+const authToken = kawache ? (config('AUTH_TOKEN') || process.env.TURSO_AUTH_TOKEN) : porto ? process.env.PORTO_AUTH_TOKEN : process.env.TURSO_AUTH_TOKEN;
 if (hosted && (!databaseUrl || !authToken)) throw Error('Conecte o banco Turso ao projeto.');
 const remote = databaseUrl ? createClient({url:databaseUrl,authToken}) : null;
 const databasePath = kawache ? config('DB') : porto ? process.env.PORTO_DB : process.env.PARADA_DB;

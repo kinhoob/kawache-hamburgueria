@@ -13,3 +13,9 @@ Para operar fora do computador local, hospede o modo Kawache com Node.js 22.13 o
 Antes de receber pedidos reais, confirme no painel a taxa de entrega, que começa em R$ 0, revise a disponibilidade dos itens e teste a impressora. O delivery próprio usa endereço informado pelo cliente e despacho pela equipe. Pix, cartão e dinheiro são registros de recebimento. O link do InstaDelivery abre a loja externa e os pedidos desse serviço não são sincronizados. Variações e complementos específicos do catálogo externo podem ser combinados nas observações ou cadastrados como produtos.
 
 
+
+## Publicar na Vercel com Turso
+
+Importe este repositório na Vercel e conecte um banco Turso exclusivo da Kawache. A integração fornece `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN`. O servidor também aceita `KAWACHE_DATABASE_URL` e `KAWACHE_AUTH_TOKEN` para configuração manual.
+
+Configure `KAWACHE_UNIT_PASSWORDS` como variável sensível e `KAWACHE_PUBLIC_URL` com a origem HTTPS de produção. Use um banco separado para prévias caso elas precisem testar pedidos. Um banco novo recebe o catálogo inicial e seis mesas. O histórico do SQLite local entra apenas por migração explícita.
