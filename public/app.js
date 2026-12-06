@@ -772,6 +772,8 @@ document.addEventListener('submit',async event=>{
       state.tab=({delivery:'Delivery',counter:'Balcão',waiter:'Pedidos'})[result.channel];
       state.tableFilter=0; state.orderFilter='';
       await refreshStaff(); notice('Pedido #'+result.id+' registrado.');
+      const printed = kawache && data.orders.find(o=>o.id===result.id);
+      if (printed) show({title:'Kawache · Pedido #'+printed.id,content:operations.ticket(printed)});
     }
     if (kind==='payment' || kind==='cancel') {
       await api(staffPath(kind==='cancel'?'status':'payment'),{...input,status:'cancelled'});
